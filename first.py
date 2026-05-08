@@ -3,7 +3,7 @@ from beanie import init_beanie
 import asyncio
 from pymongo import AsyncMongoClient
 from pydantic import BaseModel
-from beanie.operators import In
+from beanie.operators import In, Set
 
 class Category(BaseModel):
     name: str
@@ -32,8 +32,23 @@ async def main():
                       ]
     await Product.insert_many(product)"""
 
-    laptop = await Product.find(In(Product.price, [100, 20])).to_list()
-    print(laptop)
+    #res = await Product.find(In(Product.price, [100, 20])).to_list()
+    #print(res)
+
+    #await Product.find(Product.name == "Bread").update(Set({Product.price: 90}))
+
+    #await Product.find(Product.name == "Water").delete()
+
+    #for i in range(1100, 1300, 10):
+    #    products = []
+    #    products.append(Product(name="Laptop", price=i, category=Category(name="Electronics", description='...'))) 
+    #await Product.insert_many(products)
+
+    #res = await Product.find_all().skip(2).limit(2).to_list()
+    #print(res)
+
+    res = await Product.find_all().sort(("price", 1)).to_list()
+    print(res)
 
 if __name__ == '__main__':
     asyncio.run(main())
